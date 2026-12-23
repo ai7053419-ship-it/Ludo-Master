@@ -1,0 +1,1096 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Baloo+2:wght@700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+ width:100%;
+ height:100%;
+ overflow:hidden;
+ background:#091536;
+ color:white;
+ font-family:Nunito,sans-serif;
+}
+
+#app{
+ width:100%;
+ height:100dvh;
+ padding:8px 10px 88px;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 40%,#466bd0,transparent 70%),
+ linear-gradient(155deg,#102c83,#17205a 65%,#09143c);
+}
+
+/* TOP BAR */
+
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ flex-shrink:0;
+}
+
+.wallet{display:flex;gap:6px}
+
+.wallet span{
+ background:linear-gradient(145deg,#2854a6,#122c67);
+ border:1px solid #83baff;
+ border-radius:20px;
+ padding:8px 10px;
+ font-size:12px;
+ font-weight:900;
+ white-space:nowrap;
+}
+
+.profile{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ cursor:pointer;
+ padding:3px 5px;
+ border-radius:30px;
+ background:#ffffff15;
+}
+
+.player-info b{display:block;font-size:14px}
+.player-info small{font-size:10px;color:#ffe36b}
+
+.avatar{
+ width:45px;
+ height:45px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ background:linear-gradient(145deg,#ffe77b,#ff8b28);
+ border:2px solid white;
+ font-size:27px;
+}
+
+/* LOGO */
+
+.logo-area{
+ text-align:center;
+ padding:8px 0 7px;
+ flex-shrink:0;
+}
+
+.logo{
+ display:inline-block;
+ font-family:'Baloo 2',sans-serif;
+ font-size:41px;
+ font-weight:900;
+ line-height:1;
+ letter-spacing:2px;
+ color:#ffe13b;
+ text-shadow:0 3px 0 #bd5910,0 6px 0 #74350d,0 9px 15px #0009;
+ animation:logoPulse 2s ease-in-out infinite;
+}
+
+.logo span{color:white}
+
+.logo-area small{
+ display:block;
+ font-size:8px;
+ letter-spacing:4px;
+ margin-top:4px;
+ color:#c7dcff;
+}
+
+@keyframes logoPulse{
+ 0%,100%{transform:scale(1) rotate(-2deg)}
+ 50%{transform:scale(1.06) rotate(2deg)}
+}
+
+/* SECTION TITLE */
+
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:2px 2px 7px;
+ font-size:12px;
+ flex-shrink:0;
+}
+
+.section-title small{color:#ffe36b;font-size:9px}
+
+/* LOBBY */
+
+#home.screen.active{
+ display:flex;
+ flex-direction:column;
+ flex:1;
+ min-height:0;
+ overflow:hidden;
+}
+
+.lobby-grid{
+ flex:1;
+ min-height:0;
+ width:100%;
+ display:grid;
+
+ /* Four circular buttons on left, game panels on right */
+ grid-template-columns:minmax(0,.78fr) minmax(0,1.25fr) minmax(0,1.25fr);
+
+ grid-template-rows:
+ 1fr
+ 1fr
+ 1.35fr
+ 1.35fr
+ .9fr;
+
+ grid-template-areas:
+ "reward online online"
+ "event online online"
+ "store offline private"
+ "ranking offline private"
+ "tournament tournament tournament";
+
+ gap:8px;
+ align-items:center;
+}
+
+/* GRID POSITIONS */
+
+.rewards{grid-area:reward}
+.main-online{grid-area:online}
+.event{grid-area:event}
+.store{grid-area:store}
+.main-offline{grid-area:offline}
+.main-private{grid-area:private}
+.ranking-tile{grid-area:ranking}
+.main-tournament{grid-area:tournament}
+
+/* GENERAL TILE */
+
+.lobby-grid .tile{
+ position:relative;
+ width:100%;
+ height:100%;
+ min-width:0;
+ min-height:0;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:5px;
+ overflow:hidden;
+ cursor:pointer;
+ transition:transform .15s;
+}
+
+.lobby-grid .tile:active{transform:scale(.94)}
+
+.tile-art{
+ position:relative;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:clamp(25px,7vw,43px);
+ z-index:1;
+}
+
+.tile-name{
+ position:relative;
+ z-index:2;
+ color:white;
+ font-size:clamp(9px,2.5vw,13px);
+ font-weight:900;
+ text-align:center;
+ text-shadow:0 2px 5px #0009;
+}
+
+/* CIRCULAR BUTTONS */
+
+.circle-tile{
+ width:100%;
+ aspect-ratio:1;
+ height:auto!important;
+ justify-self:center;
+ align-self:center;
+ border-radius:50%!important;
+ border:2px solid #ffffffb0!important;
+ box-shadow:0 0 12px #ffffff35,inset 0 0 15px #ffffff30;
+}
+
+.rewards{
+ background:radial-gradient(circle at 30% 25%,#ffe98c,#f39a18 65%,#a94a08);
+}
+
+.event{
+ background:radial-gradient(circle at 30% 25%,#ffb2f2,#b448e9 65%,#64229e);
+}
+
+.store{
+ background:radial-gradient(circle at 30% 25%,#a6ffe2,#16b98b 65%,#08765e);
+}
+
+.ranking-tile{
+ background:radial-gradient(circle at 30% 25%,#fff1a0,#e7a51c 65%,#96530a);
+}
+
+/* ONLINE PLAY */
+
+.main-online{
+ border-radius:24px;
+ background:linear-gradient(110deg,#087dba,#16c7d0,#1263a9);
+ border:2px solid #8cffff;
+ box-shadow:0 0 18px #26e8ff55;
+}
+
+.online-art{font-size:clamp(35px,9vw,54px)}
+
+.online-sub{
+ font-size:8px;
+ font-weight:900;
+ letter-spacing:1px;
+ margin-top:4px;
+}
+
+/* OFFLINE PLAY */
+
+.main-offline{
+ border-radius:27px;
+ background:radial-gradient(circle at 30% 20%,#ffe58b,#ff9e20 60%,#a94b08);
+ border:2px solid #ffe9a4;
+ box-shadow:0 0 20px #ffbd4655;
+}
+
+.main-offline .tile-art{font-size:clamp(48px,13vw,76px)}
+
+/* PRIVATE ROOM */
+
+.main-private{
+ border-radius:24px;
+ background:linear-gradient(145deg,#ad85ff,#6638c8,#382078);
+ border:2px solid #d6bdff;
+}
+
+/* TOURNAMENT */
+
+.main-tournament{
+ border-radius:20px;
+ background:linear-gradient(100deg,#a92d58,#ed4779,#a92d58);
+ border:2px solid #ffb3c8;
+}
+
+/* DECORATIVE LIGHTS */
+
+.art-orbit{
+ position:absolute;
+ width:85px;
+ height:85px;
+ border:3px dashed #ffffff88;
+ border-radius:50%;
+ animation:orbit 12s linear infinite;
+}
+
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+/* BOTTOM NAV */
+
+.bottom{
+ position:fixed;
+ left:0;
+ bottom:0;
+ width:100%;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ background:linear-gradient(#193b83,#0c1c49);
+ border-top:2px solid #6b9fff;
+ padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+ z-index:100;
+}
+
+.nav{
+ background:none;
+ border:0;
+ color:#c7d9ff;
+ font-weight:900;
+ font-size:12px;
+ padding:5px;
+}
+
+.nav span{
+ display:block;
+ font-size:27px;
+ margin-bottom:3px;
+}
+
+.nav.active{color:#ffe04a}
+
+/* OTHER SCREENS */
+
+.screen{display:none}
+
+.screen.active{
+ display:block;
+ overflow-y:auto;
+}
+
+#home.screen.active{
+ display:flex;
+ flex-direction:column;
+ flex:1;
+ min-height:0;
+ overflow:hidden;
+}
+
+.back{
+ border:0;
+ border-radius:12px;
+ padding:10px 16px;
+ margin:8px 0 18px;
+ background:#31589f;
+ color:white;
+ font-weight:900;
+}
+
+.offline-card{
+ background:#172e68;
+ border:2px solid #648fe3;
+ border-radius:18px;
+ padding:18px;
+ margin-top:18px;
+}
+
+.offline-card h3{
+ font-size:14px;
+ margin:12px 0;
+}
+
+.choice-row{
+ display:flex;
+ gap:8px;
+ margin-bottom:18px;
+}
+
+.choice-row button{
+ flex:1;
+ padding:12px 5px;
+ border:2px solid #648fe3;
+ border-radius:12px;
+ background:#243e7e;
+ color:white;
+ font-weight:900;
+}
+
+.choice-row button.selected{
+ background:#ffbd36;
+ color:#442000;
+}
+
+.play-btn{
+ width:100%;
+ border:0;
+ border-radius:25px;
+ padding:13px;
+ background:linear-gradient(#fff36d,#ffae00);
+ color:#442000;
+ font-weight:1000;
+}
+/* PROFILE SCREEN */
+
+.profile-panel{
+ margin-top:15px;
+ padding:20px;
+ border-radius:22px;
+ background:linear-gradient(145deg,#244d9a,#102453);
+ border:2px solid #83baff;
+ text-align:center;
+}
+
+.profile-crown{font-size:65px;margin-bottom:8px}
+.profile-panel h2{font-size:22px}
+.profile-panel p{margin-top:10px;font-size:14px}
+
+/* SMALL SCREENS */
+
+@media(max-height:650px){
+ .logo-area{padding:3px 0 5px}
+ .logo{font-size:31px}
+ .section-title{margin-bottom:4px}
+ .lobby-grid{gap:5px}
+ .topbar .avatar{width:39px;height:39px}
+}
+
+@media(max-width:360px){
+ #app{padding-left:5px;padding-right:5px}
+ .lobby-grid{gap:5px}
+ .tile-name{font-size:9px}
+ .wallet span{padding:7px;font-size:10px}
+}
+  
+/* BIGGER PROFILE BUTTON */
+.profile{
+  min-width:125px;
+  min-height:55px;
+  padding:7px 12px;
+  gap:10px;
+  border:2px solid #ffffff70;
+  box-shadow:0 3px 12px #0004;
+  justify-content:center;
+  cursor:pointer;
+  position:relative;
+  z-index:10;
+}
+
+.profile .avatar{
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+}
+
+.profile .player-info b{
+  font-size:15px;
+}
+
+.profile:active{
+  transform:scale(.96);
+}
+
+</style>
+
+<div id="app">
+
+ <!-- TOP BAR -->
+
+ <div class="topbar">
+  <div class="wallet">
+   <span>🪙 12,750</span>
+   <span>💎 150</span>
+  </div>
+
+  <div class="profile" onclick="showScreen('profile')">
+   <div class="player-info">
+    <b>Player786</b>
+    <small>⭐ LEVEL 05</small>
+   </div>
+   <div class="avatar">👑</div>
+  </div>
+ </div>
+
+ <!-- HOME -->
+
+ <section id="home" class="screen active">
+
+  <div class="logo-area">
+   <div class="logo">LUDO <span>MASTER</span></div>
+   <small>THE ULTIMATE LUDO EXPERIENCE</small>
+  </div>
+
+  <div class="section-title">
+   <span>🎮 GAME ZONE</span>
+   <small>CHOOSE YOUR MODE</small>
+  </div>
+  <div class="lobby-grid">
+
+   <!-- LEFT VERTICAL CIRCLES -->
+
+   <div class="tile circle-tile rewards"
+    onclick="alert('Daily rewards coming soon!')">
+    <div class="tile-art">🎁</div>
+    <div class="tile-name">DAILY</div>
+   </div>
+
+   <div class="tile circle-tile event"
+    onclick="alert('Events coming soon!')">
+    <div class="tile-art">🎉</div>
+    <div class="tile-name">EVENTS</div>
+   </div>
+
+   <div class="tile circle-tile store"
+    onclick="alert('Store coming soon!')">
+    <div class="tile-art">🛍️</div>
+    <div class="tile-name">STORE</div>
+   </div>
+
+   <div class="tile circle-tile ranking-tile"
+    onclick="alert('Ranking coming soon!')">
+    <div class="tile-art">🏆</div>
+    <div class="tile-name">RANKING</div>
+   </div>
+
+   <!-- ONLINE PLAY -->
+
+   <div class="tile main-online"
+    onclick="showScreen('online')">
+    <div class="online-art">🌍</div>
+    <div class="tile-name">ONLINE PLAY</div>
+    <div class="online-sub">PLAY WITH THE WORLD</div>
+   </div>
+
+   <!-- OFFLINE PLAY -->
+
+   <div class="tile main-offline"
+    onclick="showScreen('offline')">
+    <div class="tile-art">🎲</div>
+    <div class="tile-name">OFFLINE PLAY</div>
+   </div>
+
+   <!-- PRIVATE ROOM -->
+
+   <div class="tile main-private"
+    onclick="showScreen('private')">
+    <div class="tile-art">🏠</div>
+    <div class="tile-name">PRIVATE ROOM</div>
+   </div>
+
+   <!-- TOURNAMENT -->
+
+   <div class="tile main-tournament"
+    onclick="showScreen('online')">
+    <div class="tile-art">🏆</div>
+    <div class="tile-name">TOURNAMENT</div>
+   </div>
+
+  </div>
+ </section>
+
+ <!-- PROFILE SCREEN -->
+
+ <section id="profile" class="screen">
+  <button class="back" onclick="showScreen('home')">← BACK</button>
+  <div class="profile-panel">
+   <div class="profile-crown">👑</div>
+   <h2>Player786</h2>
+   <p>⭐ LEVEL 05</p>
+   <p>🪙 Coins: 12,750</p>
+   <p>💎 Diamonds: 150</p>
+  </div>
+   
+<button onclick="ludoGoogleLogin()" style="
+  width:100%;
+  margin-top:20px;
+  padding:15px;
+  border:2px solid white;
+  border-radius:15px;
+  background:white;
+  color:#333;
+  font-size:15px;
+  font-weight:900;
+">
+  🌐 SIGN IN WITH GOOGLE
+</button>
+
+ </section>
+
+ <!-- OFFLINE SCREEN -->
+
+ <section id="offline" class="screen">
+  <button class="back" onclick="showScreen('home')">← BACK</button>
+  <h2>OFFLINE PLAY 🎲</h2>
+  <p>Choose your game settings.</p>
+
+  <div class="offline-card">
+   <h3>SELECT PLAYERS</h3>
+   <div class="choice-row">
+    <button class="selected" onclick="selectPlayers(2,this)">2</button>
+    <button onclick="selectPlayers(3,this)">3</button>
+    <button onclick="selectPlayers(4,this)">4</button>
+   </div>
+
+   <h3>GAME MODE</h3>
+   <div class="choice-row">
+    <button class="selected" onclick="selectMode('computer',this)">VS COMPUTER</button>
+    <button onclick="selectMode('local',this)">LOCAL FRIENDS</button>
+   </div>
+
+   <button class="play-btn" onclick="startOfflineGame()">START GAME →</button>
+  </div>
+ </section>
+
+<!-- ONLINE PLAY SCREEN -->
+
+<section id="online" class="screen online-screen">
+
+ <button class="back" onclick="showScreen('home')">← BACK</button>
+
+ <div class="online-header">
+  <div class="online-header-icon">🌍</div>
+  <h2>ONLINE PLAY</h2>
+  <p>Challenge players around the world!</p>
+ </div>
+
+ <div class="online-mode-list">
+
+  <div class="online-mode quick-mode"
+   onclick="alert('Quick Match matchmaking coming soon!')">
+   <div class="mode-icon">⚡</div>
+   <div class="mode-info">
+    <h3>QUICK MATCH</h3>
+    <p>Find players automatically</p>
+   </div>
+   <div class="mode-arrow">➜</div>
+  </div>
+
+  <div class="online-mode"
+   onclick="alert('2 Player matchmaking coming soon!')">
+   <div class="mode-icon">👥</div>
+   <div class="mode-info">
+    <h3>2 PLAYERS</h3>
+    <p>One versus one battle</p>
+   </div>
+   <div class="mode-arrow">➜</div>
+  </div>
+
+  <div class="online-mode"
+   onclick="alert('4 Player matchmaking coming soon!')">
+   <div class="mode-icon">🎮</div>
+   <div class="mode-info">
+    <h3>4 PLAYERS</h3>
+    <p>Classic multiplayer match</p>
+   </div>
+   <div class="mode-arrow">➜</div>
+  </div>
+
+ </div>
+
+ <div class="online-status-card">
+  <div class="status-icon">🌐</div>
+  <div>
+   <b>GLOBAL MATCHMAKING</b>
+   <p>Play with friends and players worldwide.</p>
+  </div>
+  <span class="status-dot"></span>
+ </div>
+
+</section>
+
+<style>
+.online-screen{
+ padding-bottom:20px;
+}
+
+.online-header{
+ text-align:center;
+ padding:15px 8px 22px;
+}
+
+.online-header-icon{
+ width:90px;
+ height:90px;
+ margin:auto;
+ display:grid;
+ place-items:center;
+ font-size:53px;
+ border-radius:50%;
+ background:linear-gradient(145deg,#42e4e9,#0874c9);
+ border:3px solid #a5ffff;
+ box-shadow:0 0 25px #29dfff66;
+}
+
+.online-header h2{
+ font-size:25px;
+ margin-top:12px;
+ color:#ffe36b;
+}
+
+.online-header p{
+ font-size:12px;
+ color:#d5e5ff;
+ margin-top:5px;
+}
+
+.online-mode-list{
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+.online-mode{
+ min-height:88px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:12px;
+ border-radius:20px;
+ background:linear-gradient(110deg,#244e9d,#142b65);
+ border:2px solid #719fff;
+ box-shadow:0 5px 12px #0003;
+ cursor:pointer;
+}
+
+.quick-mode{
+ background:linear-gradient(110deg,#087dba,#13b9c8);
+ border-color:#9bffff;
+}
+
+.mode-icon{
+ width:58px;
+ height:58px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ border-radius:17px;
+ background:#ffffff25;
+ font-size:32px;
+}
+
+.mode-info{
+ flex:1;
+ min-width:0;
+}
+
+.mode-info h3{
+ font-size:15px;
+ font-weight:900;
+}
+
+.mode-info p{
+ font-size:10px;
+ margin-top:5px;
+ color:#d7e8ff;
+}
+
+.mode-arrow{
+ font-size:25px;
+ font-weight:900;
+}
+
+.online-status-card{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-top:20px;
+ padding:15px;
+ border-radius:18px;
+ background:#ffffff15;
+ border:1px solid #8eb5ff;
+}
+
+.status-icon{font-size:30px}
+
+.online-status-card b{
+ font-size:11px;
+}
+.online-status-card p{ font-size:9px;
+ color:#cbdcff;
+ margin-top:4px;
+}
+
+.status-dot{
+ width:11px;
+ height:11px;
+ margin-left:auto;
+ flex-shrink:0;
+ border-radius:50%;
+ background:#ffcb45;
+ box-shadow:0 0 10px #ffcb45;
+}
+
+.online-mode:active{
+ transform:scale(.97);
+}
+  
+/* PRIVATE ROOM DESIGN */
+
+.private-screen{
+ padding:0 3px 20px;
+}
+
+.private-heading{
+ text-align:center;
+ padding:10px 0 18px;
+}
+
+.private-icon{
+ width:72px;
+ height:72px;
+ margin:auto;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ font-size:42px;
+ background:linear-gradient(145deg,#ffe77b,#ff8b28);
+ border:3px solid white;
+ box-shadow:0 0 18px #ffc44d66;
+}
+
+.private-heading h2{
+ color:#ffe36b;
+ font-size:23px;
+ margin-top:9px;
+}
+
+.private-heading p{
+ color:#d3e3ff;
+ font-size:11px;
+ margin-top:4px;
+}
+
+.private-modes{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.private-mode{
+ position:relative;
+ min-width:0;
+ min-height:145px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ border-radius:22px;
+ border:3px solid #ffffff80;
+ color:white;
+ cursor:pointer;
+ transition:.18s;
+}
+
+.simple-mode{
+ background:linear-gradient(145deg,#22bce0,#1261ba,#163b85);
+}
+
+.arrow-mode{
+ background:linear-gradient(145deg,#e18bff,#9744dc,#51258e);
+}
+
+.private-mode.selected{
+ border-color:#ffe45d;
+ box-shadow:0 0 17px #ffe45d99;
+ transform:scale(.97);
+}
+
+.mode-symbol{
+ font-size:43px;
+}
+
+.private-mode h3{
+ font-size:15px;
+ font-weight:900;
+}
+
+.private-mode p{
+ font-size:10px;
+ color:#ffffffd9;
+}
+
+.mode-check{
+ position:absolute;
+ top:8px;
+ right:10px;
+ width:22px;
+ height:22px;
+ display:none;
+ place-items:center;
+ border-radius:50%;
+ background:#ffe45d;
+ color:#402600;
+ font-size:14px;
+ font-weight:900;
+}
+
+.private-mode.selected .mode-check{
+ display:grid;
+}
+
+.private-error{
+ display:none;
+ color:#ff7777;
+ text-align:center;
+ font-size:11px;
+ font-weight:900;
+ margin:12px 0;
+}
+
+.private-error.show{
+ display:block;
+}
+
+.create-room-btn{
+ width:100%;
+ margin-top:17px;
+ padding:14px;
+ border:2px solid #fff0a0;
+ border-radius:18px;
+ background:linear-gradient(100deg,#ffe96a,#ff9e18);
+ color:#512800;
+ font-size:15px;
+ font-weight:1000;
+ box-shadow:0 5px 15px #ffb52b55;
+}
+
+.create-room-btn span{
+ float:right;
+ font-size:18px;
+}
+
+.private-divider{
+ text-align:center;
+ margin:18px 0 12px;
+ font-size:10px;
+ font-weight:900;
+ color:#c6d9ff;
+ letter-spacing:2px;
+}
+
+.join-room-box{
+ display:flex;
+ gap:8px;
+}
+
+.join-room-box input{
+ flex:1;
+ min-width:0;
+ padding:13px;
+ border:2px solid #719fff;
+ border-radius:13px;
+ outline:none;
+ background:#142b65;
+ color:white;
+ font-weight:800;
+}
+
+.join-room-box input::placeholder{
+ color:#b9cfff;
+}
+
+.join-room-box button{
+ padding:0 17px;
+ border:0;
+ border-radius:13px;
+ background:linear-gradient(#60e5c0,#0ba77d); color:#073f36;
+ font-weight:1000;
+}
+
+</style>
+
+
+<!-- PRIVATE ROOM SCREEN -->
+
+<section id="private" class="screen private-screen">
+
+ <button class="back" onclick="showScreen('home')">← BACK</button>
+
+ <div class="private-heading">
+  <div class="private-icon">🏠</div>
+  <h2>PRIVATE ROOM</h2>
+  <p>Choose your game mode</p>
+ </div>
+
+ <div class="private-modes">
+
+  <div class="private-mode simple-mode"
+   id="simpleMode"
+   onclick="togglePrivateMode('simple')">
+
+   <div class="mode-symbol">🎲</div>
+   <h3>SIMPLE</h3>
+   <p>Classic Ludo</p>
+   <div class="mode-check" id="simpleCheck">✓</div>
+  </div>
+
+  <div class="private-mode arrow-mode"
+   id="arrowMode"
+   onclick="togglePrivateMode('arrow')">
+
+   <div class="mode-symbol">🏹</div>
+   <h3>ARROW</h3>   <p>Extra Turn System</p>
+   <div class="mode-check" id="arrowCheck">✓</div>
+  </div>
+
+ </div>
+
+ <div id="privateError" class="private-error">
+  Please select at least one mode.
+ </div>
+
+ <button class="create-room-btn" onclick="createPrivateRoom()">
+  CREATE ROOM <span>➜</span>
+ </button>
+ <div class="private-divider">OR JOIN FRIEND</div>
+ <div class="join-room-box">
+  <input id="joinRoomCode" placeholder="Enter Room Code">
+  <button onclick="joinPrivateRoom()">JOIN</button>
+ </div>
+
+</section>
+
+
+<!-- BOTTOM NAV -->
+
+<nav class="bottom">
+ <button class="nav active" onclick="showScreen('home')">
+  <span>🏠</span>HOME
+ </button>
+
+ <button class="nav" onclick="alert('Chat coming soon')">
+  <span>💬</span>CHAT
+ </button>
+
+ <button class="nav" onclick="alert('More coming soon')">
+  <span>☰</span>MORE
+ </button>
+</nav>
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBkKx7Zmv23cy0ydW6SLSi35QMr9CB9f_A",
+  authDomain: "ludo-master-online-46ed6.firebaseapp.com",
+  databaseURL: "https://ludo-master-online-46ed6-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "ludo-master-online-46ed6",
+  storageBucket: "ludo-master-online-46ed6.firebasestorage.app",
+  messagingSenderId: "123572247459",
+  appId: "1:123572247459:web:5ba2725bdd9be3d773d816"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+window.ludoAuth = firebase.auth();
+window.ludoDB = firebase.database();
+
+console.log("LUDO MASTER Firebase Initialized!");
+</script>
+<script>
+function showScreen(screenId) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  const target = document.getElementById(screenId);
+
+  if (target) {
+    target.classList.add("active");
+  }
+
+  document.querySelectorAll(".bottom .nav").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (screenId === "home") {
+    document.querySelector(".bottom .nav:nth-child(1)")?.classList.add("active");
+  }
+}
+
+window.showScreen = showScreen;
+
+console.log("SHOW SCREEN FIX LOADED");
+</script>
+<script>
+window.ludoGoogleLogin = async function() {
+  try {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    const result = await firebase.auth().signInWithPopup(provider);
+
+    alert("Welcome " + result.user.displayName);
+
+  } catch(error) {
+    console.error(error);
+    alert("Google Login Error: " + error.message);
+  }
+};
+</script>
